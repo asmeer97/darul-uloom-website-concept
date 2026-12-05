@@ -3,431 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Darul Uloom Deoband — Website Concept 2026</title>
+<title>Darul Uloom Deoband (design concept)</title>
 <meta name="description" content="Design concept for the new multilingual website of Darul Uloom Deoband.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/seal-color.png">
+<link rel="stylesheet" href="assets/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Mulish:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-<style>
-:root{
-  --green-950:#061e17; --green-900:#08261d; --green-800:#0c3a2c; --green-700:#12503c; --green-600:#1a6a4f;
-  --seal:#00a959; --green-50:#eaf3ee;
-  --brick:#9a3b30; --brick-700:#7d2e25; --brick-50:#f7ebe7;
-  --gold:#b8913a; --gold-300:#dcc184;
-  --ivory:#f6f0e3; --paper:#fcfaf5; --white:#fff;
-  --ink:#1b2621; --muted:#59665f; --line:#e6dece;
-  --radius:14px; --shadow:0 10px 30px -12px rgba(8,38,29,.25);
-  --f-display:"Cormorant Garamond", Georgia, serif;
-  --f-body:"Mulish", system-ui, sans-serif;
-  --maxw:1240px;
-  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23dcc184' stroke-opacity='.16' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 0L20 20M72 0L52 20M0 72L20 52M72 72L52 52M36 0v13M36 72V59M0 36h13M72 36H59'/%3E%3C/g%3E%3C/svg%3E");
-  --pattern-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%230c3a2c' stroke-opacity='.07' stroke-width='1'%3E%3Crect x='20' y='20' width='32' height='32'/%3E%3Crect x='20' y='20' width='32' height='32' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 0L20 20M72 0L52 20M0 72L20 52M72 72L52 52M36 0v13M36 72V59M0 36h13M72 36H59'/%3E%3C/g%3E%3C/svg%3E");
-}
-html[lang="ur"]{--f-display:"Noto Nastaliq Urdu",serif;--f-body:"Noto Nastaliq Urdu",serif}
-html[lang="ar"]{--f-display:"Amiri",serif;--f-body:"Noto Naskh Arabic","Amiri",serif}
-html[lang="hi"]{--f-display:"Tiro Devanagari Hindi",serif;--f-body:"Noto Sans Devanagari","Mulish",sans-serif}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-html[lang="ur"] body{line-height:2.15;font-size:15px}
-html[lang="ar"] body{line-height:1.9;font-size:17px}
-img{max-width:100%;display:block}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--gold);color:var(--green-950);padding:8px 14px;border-radius:8px;z-index:100}
-.skip:focus{inset-inline-start:8px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* ---------- top bar ---------- */
-.topbar{background:var(--green-950);color:#cfdcd5;font-size:13px}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px;flex-wrap:wrap}
-.topbar a{text-decoration:none}
-.topbar .meta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.topbar .meta span{display:inline-flex;gap:6px;align-items:center}
-.langs{display:flex;gap:4px;padding:4px 0}
-.langs button{background:transparent;border:1px solid rgba(220,193,132,.25);color:#e8dfc9;border-radius:999px;padding:3px 12px;cursor:pointer;font-size:13px;line-height:1.6;transition:.2s}
-.langs button:hover{border-color:var(--gold-300)}
-.langs button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--green-950);font-weight:700}
-.langs .l-ur{font-family:"Noto Nastaliq Urdu";font-size:12px;line-height:1.3;padding-bottom:6px}
-.langs .l-ar{font-family:"Amiri"}
-.langs .l-hi{font-family:"Noto Sans Devanagari"}
-
-/* ---------- header ---------- */
-header.site{position:sticky;top:0;z-index:50;background:rgba(252,250,245,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:.25s}
-header.site.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 20px -14px rgba(0,0,0,.3)}
-header.site .wrap{display:flex;align-items:center;gap:20px;min-height:84px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
-.brand .seal{width:58px;height:58px}
-.brand .word{height:46px;width:auto}
-nav.main{margin-inline-start:auto}
-nav.main ul{list-style:none;display:flex;gap:2px;margin:0;padding:0}
-nav.main a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:var(--green-800);white-space:nowrap}
-nav.main a:hover{background:var(--green-50)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer;text-decoration:none;transition:.2s;font-size:15px;line-height:1.4;white-space:nowrap}
-.btn svg{width:18px;height:18px;flex-shrink:0}
-.btn-brick{background:var(--brick);color:#fff}
-.btn-brick:hover{background:var(--brick-700)}
-.btn-gold{background:var(--gold);color:var(--green-950)}
-.btn-gold:hover{background:var(--gold-300)}
-.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
-.btn-ghost:hover{background:rgba(255,255,255,.16)}
-.btn-line{background:transparent;color:var(--green-800);border:1.5px solid var(--green-800)}
-.btn-line:hover{background:var(--green-800);color:#fff}
-.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;margin-inline-start:auto}
-.menu-btn svg{width:24px;height:24px;display:block}
-
-/* ---------- hero ---------- */
-.hero{position:relative;color:#fff;overflow:hidden;background:var(--green-900)}
-.hero .photo{position:absolute;inset:0;background:url(assets/photos/campus.jpg) center 35%/cover no-repeat;transform:scale(1.04);animation:drift 30s ease-in-out infinite alternate}
-@keyframes drift{to{transform:scale(1.12) translateY(-10px)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,30,23,.55) 0%,rgba(6,30,23,.72) 55%,rgba(6,30,23,.96) 100%),var(--pattern);}
-.hero .inner{position:relative;z-index:2;text-align:center;padding:72px 0 120px}
-.kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold-300);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:700}
-html[lang="ur"] .kicker,html[lang="ar"] .kicker{letter-spacing:0;text-transform:none;font-size:15px}
-.kicker::before,.kicker::after{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
-.hero .logo{width:min(860px,94%);margin:34px auto 8px;filter:drop-shadow(0 4px 20px rgba(0,0,0,.35))}
-.hero h1{font-family:var(--f-display);font-weight:600;font-size:clamp(28px,4.2vw,50px);line-height:1.15;margin:22px auto 14px;max-width:880px}
-html[lang="ur"] .hero h1{line-height:2;font-size:clamp(24px,3.4vw,40px)}
-.hero p.lead{max-width:720px;margin:0 auto;color:#d6e2dc;font-size:18px}
-html[lang="ur"] .hero p.lead{font-size:16px}
-.search{margin:34px auto 0;max-width:720px;display:flex;background:#fff;border-radius:999px;padding:6px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
-.search select{border:0;background:var(--ivory);border-radius:999px;padding:0 14px;color:var(--green-800);font-weight:600;font-size:14px}
-.search input{flex:1;min-width:0;border:0;padding:12px 16px;font-size:16px;color:var(--ink);background:transparent}
-.search input:focus{outline:none}
-.search .btn{padding:12px 22px}
-.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.hero .chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:13px;color:#b7c9c0}
-.hero .chips a{color:var(--gold-300);text-decoration:none;border-bottom:1px dashed rgba(220,193,132,.5)}
-
-/* arch divider */
-.arch-edge{position:absolute;bottom:-1px;left:0;right:0;z-index:3;height:60px;color:var(--paper)}
-.arch-edge svg{width:100%;height:100%;display:block}
-
-/* ---------- quick access ---------- */
-.quick{position:relative;z-index:5;margin-top:-70px}
-.quick-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
-.tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 10px 16px;text-align:center;text-decoration:none;box-shadow:var(--shadow);transition:.25s;display:flex;flex-direction:column;align-items:center;gap:10px}
-.tile:hover{transform:translateY(-4px);border-color:var(--gold-300)}
-.tile .ic{width:54px;height:62px;border-radius:999px 999px 10px 10px;background:var(--green-50);display:grid;place-items:center;color:var(--green-700);transition:.25s}
-.tile:hover .ic{background:var(--green-800);color:var(--gold-300)}
-.tile.accent .ic{background:var(--brick-50);color:var(--brick)}
-.tile.accent:hover .ic{background:var(--brick);color:#fff}
-.tile .ic svg{width:26px;height:26px;margin-top:6px}
-.tile span{font-weight:700;font-size:14px;color:var(--green-900);line-height:1.3}
-html[lang="ur"] .tile span{font-size:13px;line-height:1.9}
-
-/* ---------- sections ---------- */
-section{padding:96px 0}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
-.eyebrow{color:var(--brick);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;display:flex;align-items:center;gap:10px}
-html[lang="ur"] .eyebrow,html[lang="ar"] .eyebrow{letter-spacing:0;font-size:14px}
-.eyebrow::before{content:"";width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
-h2{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,3.6vw,46px);line-height:1.12;margin:10px 0 0;color:var(--green-900)}
-html[lang="ur"] h2{line-height:1.9;font-size:clamp(26px,3vw,36px)}
-.sec-sub{color:var(--muted);max-width:620px;margin:12px 0 0;font-size:17px}
-.link-more{color:var(--green-700);font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center;border-bottom:2px solid var(--gold-300);padding-bottom:2px}
-.link-more svg{width:16px;height:16px}
-[dir="rtl"] .flip{transform:scaleX(-1)}
-.sample{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--brick);background:var(--brick-50);border-radius:4px;padding:1px 6px;vertical-align:middle;font-family:"Mulish",sans-serif;line-height:1.6}
-
-/* ---------- about ---------- */
-.about{padding-top:110px}
-.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
-.about-photos{position:relative;height:520px}
-.about-photos .a1{position:absolute;inset:0 18% 14% 0;border-radius:200px 200px var(--radius) var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-.about-photos .a2{position:absolute;width:46%;height:52%;inset-inline-end:0;bottom:0;border-radius:var(--radius);overflow:hidden;border:8px solid var(--paper);box-shadow:var(--shadow)}
-.about-photos img{width:100%;height:100%;object-fit:cover}
-.about-photos .badge{position:absolute;top:24px;inset-inline-end:4%;width:132px;height:132px;border-radius:50%;background:var(--paper);padding:8px;box-shadow:var(--shadow)}
-.about p{font-size:17px;color:#33403a}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.facts div{padding:18px 8px;text-align:center}
-.facts div+div{border-inline-start:1px solid var(--line)}
-.facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--brick);line-height:1.1}
-.facts small{color:var(--muted);font-size:13px;font-weight:600}
-.about-langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.about-langs a{padding:8px 16px;border-radius:999px;background:var(--green-50);color:var(--green-800);font-weight:700;text-decoration:none;font-size:14px}
-.about-langs a:hover{background:var(--green-800);color:#fff}
-
-/* ---------- news ---------- */
-.news{background:var(--ivory);background-image:var(--pattern-dark)}
-.news-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
-.feature{position:relative;border-radius:var(--radius);overflow:hidden;min-height:460px;color:#fff;display:flex;align-items:flex-end;box-shadow:var(--shadow);text-decoration:none}
-.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.feature:hover img{transform:scale(1.05)}
-.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(6,30,23,.92))}
-.feature .txt{position:relative;z-index:2;padding:32px}
-.feature h3{font-family:var(--f-display);font-size:32px;line-height:1.15;margin:10px 0 8px;font-weight:600}
-.tag{display:inline-block;background:var(--gold);color:var(--green-950);font-size:12px;font-weight:800;border-radius:999px;padding:3px 12px;letter-spacing:.04em}
-.news-list{display:flex;flex-direction:column;gap:12px}
-.news-item{display:grid;grid-template-columns:74px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-decoration:none;transition:.2s}
-.news-item:hover{border-color:var(--gold-300);transform:translateX(4px)}
-[dir="rtl"] .news-item:hover{transform:translateX(-4px)}
-.date{background:var(--green-800);color:#fff;border-radius:10px;text-align:center;padding:8px 4px;line-height:1.1;font-family:"Mulish",sans-serif}
-.date b{display:block;font-size:24px;font-family:"Cormorant Garamond",serif}
-.date small{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold-300)}
-.news-item h4{margin:0 0 4px;font-size:16px;color:var(--green-900);line-height:1.35}
-.news-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
-.notice{display:flex;gap:12px;align-items:center;background:var(--brick);color:#fff;border-radius:var(--radius);padding:14px 18px;font-weight:600;font-size:14px}
-.notice svg{width:22px;height:22px;flex-shrink:0}
-
-/* ---------- magazines ---------- */
-.mag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.mag{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:16px;transition:.25s}
-.mag:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
-.cover{aspect-ratio:3/3.7;border-radius:160px 160px 10px 10px;background:var(--green-800);background-image:var(--pattern);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 18px;position:relative;overflow:hidden;border:6px double var(--gold)}
-.cover.brick{background-color:var(--brick)}
-.cover.navy{background-color:#1d3557}
-.cover img{width:64px;height:64px;opacity:.95;margin-bottom:14px}
-.cover .title-ar{font-family:"Amiri",serif;font-size:40px;line-height:1.3;color:var(--gold-300)}
-.cover .title-ur{font-family:"Noto Nastaliq Urdu",serif;font-size:30px;line-height:2;color:var(--gold-300)}
-.cover small{display:block;margin-top:8px;color:#e9e1cc;font-size:13px;letter-spacing:.08em;font-family:"Mulish",sans-serif}
-.mag h3{margin:0;font-size:20px;color:var(--green-900);font-family:"Mulish",sans-serif}
-.mag p{margin:0;color:var(--muted);font-size:14.5px}
-.mag .row{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
-.mag .row .btn{padding:9px 16px;font-size:14px}
-.mag-search{display:flex;gap:10px;margin-top:28px;align-items:center;flex-wrap:wrap;background:var(--green-50);padding:16px;border-radius:var(--radius)}
-.mag-search label{font-weight:700;color:var(--green-800);font-size:14px}
-.field{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-size:15px;min-width:0}
-.field:focus{outline:2px solid var(--gold);border-color:transparent}
-
-/* ---------- library ---------- */
-.library{background:var(--green-900);background-image:var(--pattern);color:#fff}
-.library h2{color:#fff}
-.library .sec-sub{color:#b9cbc2}
-.library .eyebrow{color:var(--gold-300)}
-.lib-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
-.lib-bar .field{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff}
-.lib-bar .field::placeholder{color:#9fb5aa}
-.lib-bar select.field option{color:var(--ink)}
-.lib-bar input.field{flex:1;min-width:220px}
-.chips-row{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid rgba(220,193,132,.4);background:transparent;color:#e9e1cc;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--gold);color:var(--green-950);border-color:var(--gold)}
-.books{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
-.book{text-decoration:none;color:#fff}
-.book .spine{aspect-ratio:2/3;border-radius:4px 10px 10px 4px;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 14px 30px -12px rgba(0,0,0,.6);transition:.3s}
-.book:hover .spine{transform:translateY(-6px) rotate(-1deg)}
-.book .spine::before{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.25);border-radius:4px;background-image:var(--pattern);opacity:.7}
-.book .spine *{position:relative}
-.book .bt{font-weight:700;line-height:1.25;font-size:17px}
-.book .bt.ar{font-family:"Amiri",serif;font-size:24px;line-height:1.5;text-align:center}
-.book .bt.ur{font-family:"Noto Nastaliq Urdu",serif;font-size:18px;line-height:2;text-align:center}
-.book .ba{font-size:12px;opacity:.85}
-.book .meta{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:#b9cbc2;gap:6px}
-.book .meta b{color:var(--gold-300);font-weight:700}
-.empty{grid-column:1/-1;text-align:center;padding:40px;color:#b9cbc2;border:1px dashed rgba(255,255,255,.2);border-radius:var(--radius)}
-
-/* ---------- fatwa + academics ---------- */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.panel h3{font-family:var(--f-display);font-size:30px;margin:6px 0 6px;color:var(--green-900);font-weight:600;line-height:1.2}
-html[lang="ur"] .panel h3{line-height:1.9;font-size:26px}
-.panel>p{color:var(--muted);margin:0 0 22px}
-.form{display:grid;gap:14px}
-.form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form label{display:grid;gap:6px;font-weight:700;font-size:13.5px;color:var(--green-800)}
-.form textarea{min-height:120px;resize:vertical}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 26px;counter-reset:s}
-.steps div{background:var(--ivory);border-radius:12px;padding:14px 10px;text-align:center;font-size:13px;font-weight:700;color:var(--green-800);line-height:1.35}
-.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;margin:0 auto 8px;border-radius:50%;background:var(--green-800);color:var(--gold-300);font-family:"Mulish",sans-serif}
-.result-box{margin-top:16px;border-radius:12px;background:var(--green-50);padding:16px 18px;display:none}
-.result-box.show{display:block;animation:pop .35s ease}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}}
-.result-box table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-.result-box td{padding:6px 0;border-bottom:1px solid rgba(12,58,44,.1)}
-.result-box td:last-child{text-align:end;font-weight:700}
-.panel .watermark{position:absolute;width:220px;opacity:.06;inset-inline-end:-50px;top:-40px;pointer-events:none}
-
-/* ---------- safeers ---------- */
-.safeers{background:var(--ivory)}
-.saf-wrap{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
-.saf-filter{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:14px;position:sticky;top:110px}
-.saf-filter h3{margin:0;font-size:18px;color:var(--green-900)}
-.saf-filter .note{font-size:13px;color:var(--muted);background:var(--brick-50);border-radius:10px;padding:10px 12px;line-height:1.5}
-.saf-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.saf{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
-.saf .av{width:48px;height:48px;border-radius:50%;background:var(--green-800);color:var(--gold-300);display:grid;place-items:center;font-weight:800;font-family:"Mulish",sans-serif}
-.saf h4{margin:0;font-size:16px;color:var(--green-900)}
-.saf p{margin:2px 0 8px;color:var(--muted);font-size:13.5px}
-.saf .verified{display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:800;color:var(--seal)}
-.saf .verified svg{width:14px;height:14px}
-.saf .acts{display:flex;gap:8px;margin-top:8px}
-.saf .acts a{font-size:13px;font-weight:700;color:var(--green-700);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-.saf .acts a:hover{border-color:var(--green-700)}
-
-/* ---------- media ---------- */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
-.gallery figure{margin:0;position:relative;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;background:var(--green-800)}
-.gallery figure.big{grid-column:span 2;grid-row:span 2}
-.gallery figure.tall{grid-row:span 2}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .3s}
-.gallery figure:hover img{transform:scale(1.06)}
-.gallery figcaption{position:absolute;inset:auto 0 0 0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(6,30,23,.85));color:#fff;font-size:13.5px;font-weight:600;opacity:0;transition:.3s}
-.gallery figure:hover figcaption,.gallery figure:focus-visible figcaption{opacity:1}
-.media-row{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
-.audio{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:8px}
-.track{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px;border-radius:10px}
-.track+.track{border-top:1px solid var(--line)}
-.track:hover{background:var(--ivory)}
-.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--green-800);color:#fff;display:grid;place-items:center;cursor:pointer}
-.play svg{width:18px;height:18px}
-.play[aria-pressed="true"]{background:var(--brick)}
-.track b{display:block;font-size:15px;color:var(--green-900)}
-.track small{color:var(--muted)}
-.track .dur{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;font-family:"Mulish",sans-serif}
-.bars{display:none;gap:2px;align-items:flex-end;height:14px;margin-inline-start:8px}
-.track.on .bars{display:inline-flex}
-.bars i{width:3px;background:var(--brick);animation:eq 1s infinite ease-in-out}
-.bars i:nth-child(2){animation-delay:-.3s}.bars i:nth-child(3){animation-delay:-.6s}
-@keyframes eq{0%,100%{height:4px}50%{height:14px}}
-.video{position:relative;border-radius:var(--radius);overflow:hidden;min-height:280px;background:url(assets/photos/masjid-rashid.jpg) center/cover}
-.video::after{content:"";position:absolute;inset:0;background:rgba(6,30,23,.55)}
-.video .vc{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;gap:10px;padding:20px}
-.video .vbtn{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid #fff;display:grid;place-items:center;backdrop-filter:blur(4px);cursor:pointer;color:#fff}
-.video .vbtn svg{width:30px;height:30px;margin-inline-start:4px}
-
-/* ---------- support ---------- */
-.support{position:relative;color:#fff;background:var(--brick);overflow:hidden}
-.support::before{content:"";position:absolute;inset:0;background:url(assets/photos/main-building.jpg) center/cover;opacity:.16;mix-blend-mode:luminosity}
-.support::after{content:"";position:absolute;inset:0;background-image:var(--pattern)}
-.support .wrap{position:relative;z-index:2}
-.support-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
-.support h2{color:#fff}
-.support .eyebrow{color:var(--gold-300)}
-.support p{color:#f3dcd7;font-size:17px}
-.bank{background:rgba(255,255,255,.96);color:var(--ink);border-radius:20px;padding:28px;box-shadow:0 30px 60px -25px rgba(0,0,0,.5)}
-.bank h3{margin:0 0 12px;color:var(--green-900);font-size:18px}
-.bank dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 18px;font-size:14.5px}
-.bank dt{color:var(--muted);font-weight:600}
-.bank dd{margin:0;font-weight:700;font-family:"Mulish",sans-serif}
-.amounts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.amounts button{flex:1;min-width:70px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;color:var(--green-900)}
-.amounts button[aria-pressed="true"]{border-color:var(--brick);background:var(--brick-50);color:var(--brick)}
-
-/* ---------- publications ---------- */
-.pub-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.pub{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
-.pub .spine{aspect-ratio:4/5;border-radius:8px}
-.pub h4{margin:6px 0 0;color:var(--green-900);font-size:16px;line-height:1.35}
-.pub small{color:var(--muted)}
-.pub .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
-.pub .price{font-weight:800;color:var(--brick);font-family:"Mulish",sans-serif}
-.pub button{background:var(--green-50);color:var(--green-800);border:0;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px}
-.pub button:hover{background:var(--green-800);color:#fff}
-
-/* ---------- rabta strip ---------- */
-.rabta{padding:0}
-.rabta .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--green-50);border-radius:24px;padding:34px 40px;margin-top:-10px}
-.rabta img{width:86px;height:86px}
-.rabta h3{margin:0;font-family:var(--f-display);font-size:28px;color:var(--green-900);font-weight:600;line-height:1.3}
-html[lang="ur"] .rabta h3{line-height:2;font-size:24px}
-.rabta p{margin:4px 0 0;color:var(--muted)}
-
-/* ---------- footer ---------- */
-footer{background:var(--green-950);color:#b9cbc2;padding:80px 0 0;margin-top:96px;position:relative}
-footer::before{content:"";position:absolute;inset:0;background-image:var(--pattern);opacity:.6;pointer-events:none}
-footer .wrap{position:relative}
-.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
-.foot-brand img.w{width:300px;max-width:100%}
-.foot-brand p{font-size:14.5px;margin:18px 0}
-footer h5{color:var(--gold-300);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px}
-html[lang="ur"] footer h5,html[lang="ar"] footer h5{letter-spacing:0;font-size:15px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
-footer a{text-decoration:none}
-footer a:hover{color:#fff}
-.foot-bottom{margin-top:60px;border-top:1px solid rgba(255,255,255,.1);padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
-.social{display:flex;gap:10px}
-.social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center}
-.social svg{width:17px;height:17px}
-
-/* ---------- concept panel ---------- */
-.concept-fab{position:fixed;inset-inline-end:20px;bottom:20px;z-index:60;background:var(--gold);color:var(--green-950);border:0;border-radius:999px;padding:12px 18px;font-weight:800;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);cursor:pointer;display:flex;gap:8px;align-items:center;font-family:"Mulish",sans-serif;font-size:14px}
-.concept-fab svg{width:18px;height:18px}
-.drawer{position:fixed;inset:0;z-index:70;display:none}
-.drawer.open{display:block}
-.drawer .scrim{position:absolute;inset:0;background:rgba(6,30,23,.55);backdrop-filter:blur(2px)}
-.drawer .sheet{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(640px,100%);background:var(--paper);overflow:auto;padding:34px;box-shadow:-20px 0 50px rgba(0,0,0,.3);animation:slide .3s ease;font-family:"Mulish",sans-serif;line-height:1.6;direction:ltr;text-align:left}
-@keyframes slide{from{transform:translateX(40px);opacity:0}}
-.sheet h2{font-family:"Cormorant Garamond",serif;font-size:34px;line-height:1.15}
-.sheet h3{font-size:15px;color:var(--brick);text-transform:uppercase;letter-spacing:.1em;margin:30px 0 12px}
-.sheet .close{position:absolute;top:18px;right:18px;border:1px solid var(--line);background:#fff;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:20px}
-.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14.5px}
-.checks li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--green-800);color:var(--gold-300);display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
-.checks b{color:var(--green-900)}
-.map{width:100%;border-collapse:collapse;font-size:13px}
-.map th{text-align:left;background:var(--green-800);color:#fff;padding:8px 10px;font-weight:700}
-.map td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.map tr:nth-child(even) td{background:var(--ivory)}
-.map td:first-child a{color:var(--green-700);word-break:break-all}
-.map .ur{font-family:"Noto Nastaliq Urdu";font-size:12px;line-height:2;direction:rtl;display:block;color:var(--muted)}
-
-/* toast + lightbox */
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--green-900);color:#fff;padding:14px 22px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:80;font-weight:600;max-width:calc(100% - 32px);text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%)}
-.lightbox{position:fixed;inset:0;z-index:90;background:rgba(6,30,23,.92);display:none;align-items:center;justify-content:center;padding:30px;flex-direction:column;gap:14px;color:#fff}
-.lightbox.open{display:flex}
-.lightbox img{max-height:80vh;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
-.lightbox button{position:absolute;top:20px;right:20px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-/* ---------- responsive ---------- */
-@media (max-width:1180px){
-  nav.main a{padding:8px 8px;font-size:14px}
-  .brand .word{height:38px}
-  .quick-grid{grid-template-columns:repeat(4,1fr)}
-  .books{grid-template-columns:repeat(4,1fr)}
-}
-@media (max-width:1000px){
-  .menu-btn{display:block}
-  nav.main{position:fixed;inset:126px 0 auto 0;background:var(--paper);border-bottom:1px solid var(--line);display:none;padding:12px 24px 20px;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
-  nav.main.open{display:block}
-  nav.main ul{flex-direction:column}
-  nav.main a{padding:12px;font-size:16px}
-  header.site .btn-brick{display:none}
-  .about-grid,.news-grid,.duo,.support-grid,.saf-wrap,.media-row{grid-template-columns:1fr}
-  .saf-filter{position:static}
-  .mag-grid{grid-template-columns:1fr 1fr}
-  .pub-grid{grid-template-columns:repeat(2,1fr)}
-  .foot-grid{grid-template-columns:1fr 1fr}
-  .gallery{grid-template-columns:repeat(2,1fr)}
-  .about-photos{height:440px}
-}
-@media (max-width:640px){
-  .wrap{padding:0 16px}
-  section{padding:68px 0}
-  .topbar .meta .hide-sm{display:none}
-  header.site .wrap{min-height:70px}
-  nav.main{top:112px}
-  .brand .seal{width:46px;height:46px}
-  .brand .word{height:30px}
-  .hero .inner{padding:48px 0 110px}
-  .search{flex-wrap:wrap;border-radius:18px}
-  .search select{width:100%;padding:10px 14px;border-radius:12px}
-  .search .btn{width:100%;justify-content:center;margin-top:4px;border-radius:12px}
-  .quick-grid{grid-template-columns:repeat(2,1fr)}
-  .books{grid-template-columns:repeat(2,1fr)}
-  .mag-grid,.saf-list,.pub-grid,.foot-grid{grid-template-columns:1fr}
-  .form .two,.steps{grid-template-columns:1fr 1fr}
-  .panel{padding:24px}
-  .facts b{font-size:26px}
-  .gallery{grid-auto-rows:150px}
-  .rabta .wrap{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px 20px}
-  .feature{min-height:360px}
-  .about-photos{height:360px}
-  .about-photos .badge{width:96px;height:96px}
-  .concept-fab span{display:none}
-}
-</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
@@ -456,29 +39,28 @@ footer a:hover{color:#fff}
 <!-- ===== Header ===== -->
 <header class="site" id="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Darul Uloom Deoband — home">
+    <a class="brand" href="index.html" aria-label="Darul Uloom Deoband — home">
       <img class="seal" src="assets/seal-color.png" alt="">
       <img class="word" src="assets/logo-green.png" alt="Darul Uloom Deoband" style="object-fit:cover;object-position:right center;aspect-ratio:1038/262">
     </a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="main" id="nav" aria-label="Main">
       <ul>
-        <li><a href="#about" data-i="nav_about">About</a></li>
-        <li><a href="#news" data-i="nav_news">News</a></li>
-        <li><a href="#academics" data-i="nav_academics">Admission</a></li>
-        <li><a href="#library" data-i="nav_library">Library</a></li>
-        <li><a href="#magazines" data-i="nav_magazines">Magazines</a></li>
-        <li><a href="#fatwa" data-i="nav_fatwa">Fatwa</a></li>
-        <li><a href="#media" data-i="nav_media">Media</a></li>
-        <li><a href="#safeers" data-i="nav_safeers">Safeers</a></li>
+        <li><a href="about.html" data-i="nav_about">About</a></li>
+        <li><a href="news.html" data-i="nav_news">News</a></li>
+        <li><a href="admission.html" data-i="nav_academics">Admission</a></li>
+        <li><a href="library.html" data-i="nav_library">Library</a></li>
+        <li><a href="magazines.html" data-i="nav_magazines">Magazines</a></li>
+        <li><a href="fatwa.html" data-i="nav_fatwa">Fatwa</a></li>
+        <li><a href="media.html" data-i="nav_media">Media</a></li>
+        <li><a href="safeers.html" data-i="nav_safeers">Safeers</a></li>
       </ul>
     </nav>
-    <a class="btn btn-brick" href="#support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span data-i="donate">Donate</span></a>
+    <a class="btn btn-brick" href="donate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span data-i="donate">Donate</span></a>
   </div>
 </header>
 
 <main id="main">
-<!-- ===== Hero ===== -->
 <section class="hero" style="padding:0" aria-label="Introduction">
   <div class="photo" role="img" aria-label="Darul Uloom Deoband campus"></div>
   <div class="wrap inner">
@@ -499,7 +81,7 @@ footer a:hover{color:#fff}
       <button class="btn btn-brick" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i="search_btn">Search</span></button>
     </form>
     <div class="chips"><span data-i="popular">Popular:</span>
-      <a href="#academics" data-i="q_admission">Admission</a> · <a href="#academics" data-i="q_results">Results</a> · <a href="#magazines" data-i="mag1">Monthly Darul Uloom</a> · <a href="#library" data-i="tarikh">Tarikh Darul Uloom</a>
+      <a href="admission.html" data-i="q_admission">Admission</a> · <a href="admission.html" data-i="q_results">Results</a> · <a href="magazines.html" data-i="mag1">Monthly Darul Uloom</a> · <a href="library.html" data-i="tarikh">Tarikh Darul Uloom</a>
     </div>
   </div>
   <div class="arch-edge" aria-hidden="true">
@@ -511,19 +93,20 @@ footer a:hover{color:#fff}
 <div class="quick">
   <div class="wrap">
     <div class="quick-grid">
-      <a class="tile" href="#academics"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v5"/></svg></div><span data-i="q_admission">Admission</span></a>
-      <a class="tile" href="#academics"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="m9.5 14 2 2 4-4"/></svg></div><span data-i="q_results">Results</span></a>
-      <a class="tile" href="#fatwa"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1V12"/><path d="M12 14.5h.01"/></svg></div><span data-i="q_fatwa">Ask a question</span></a>
-      <a class="tile" href="#library"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M9 7h7"/></svg></div><span data-i="q_library">Digital library</span></a>
-      <a class="tile" href="#magazines"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v15H6a2 2 0 0 1-2-2z"/><path d="M16 9h4v9a2 2 0 0 1-4 0"/><path d="M7 9h6M7 12h6M7 15h4"/></svg></div><span data-i="q_magazines">Magazines</span></a>
-      <a class="tile accent" href="#support"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><span data-i="q_donate">Online donation</span></a>
-      <a class="tile" href="#safeers"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></div><span data-i="q_safeers">Safeers</span></a>
-      <a class="tile" href="#rabta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.5 16.3M12 11.5l5.5 4.8"/></svg></div><span data-i="q_rabta">Rabta Madaris</span></a>
+      <a class="tile" href="admission.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v5"/></svg></div><span data-i="q_admission">Admission</span></a>
+      <a class="tile" href="admission.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="m9.5 14 2 2 4-4"/></svg></div><span data-i="q_results">Results</span></a>
+      <a class="tile" href="fatwa.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1V12"/><path d="M12 14.5h.01"/></svg></div><span data-i="q_fatwa">Ask a question</span></a>
+      <a class="tile" href="library.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M9 7h7"/></svg></div><span data-i="q_library">Digital library</span></a>
+      <a class="tile" href="magazines.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v15H6a2 2 0 0 1-2-2z"/><path d="M16 9h4v9a2 2 0 0 1-4 0"/><path d="M7 9h6M7 12h6M7 15h4"/></svg></div><span data-i="q_magazines">Magazines</span></a>
+      <a class="tile accent" href="donate.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><span data-i="q_donate">Online donation</span></a>
+      <a class="tile" href="safeers.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg></div><span data-i="q_safeers">Safeers</span></a>
+      <a class="tile" href="index.html#rabta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M12 7.2v4.3M12 11.5 6.5 16.3M12 11.5l5.5 4.8"/></svg></div><span data-i="q_rabta">Rabta Madaris</span></a>
     </div>
   </div>
 </div>
 
-<!-- ===== About ===== -->
+
+
 <section class="about" id="about">
   <div class="wrap about-grid">
     <div class="about-photos reveal">
@@ -551,7 +134,6 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- ===== News ===== -->
 <section class="news" id="news">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -562,7 +144,7 @@ footer a:hover{color:#fff}
       <a class="link-more" href="https://darululoom-deoband.com/news"><span data-i="all_news">All news</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="news-grid">
-      <a class="feature reveal" href="#news">
+      <a class="feature reveal" href="news.html">
         <img src="assets/photos/masjid-arch.jpg" alt="">
         <div class="txt">
           <span class="tag" data-i="tag_announce">Announcement</span> <span class="sample">Sample</span>
@@ -572,194 +154,15 @@ footer a:hover{color:#fff}
       </a>
       <div class="news-list">
         <div class="notice reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Pinned notice area — staff can highlight urgent updates from the CMS.</span></div>
-        <a class="news-item reveal" href="#news"><div class="date"><b>18</b><small>Nov</small></div><div><h4>Annual examination timetable released <span class="sample">Sample</span></h4><p>Full timetable for all classes is available to download as PDF.</p></div></a>
-        <a class="news-item reveal" href="#magazines"><div class="date"><b>12</b><small>Nov</small></div><div><h4>New issue of Monthly Darul Uloom now online <span class="sample">Sample</span></h4><p>Read online or download the complete issue.</p></div></a>
-        <a class="news-item reveal" href="#magazines"><div class="date"><b>05</b><small>Nov</small></div><div><h4>Al-Da'i: latest Arabic issue published <span class="sample">Sample</span></h4><p>Articles on scholarship, history and current affairs.</p></div></a>
-        <a class="news-item reveal" href="#academics"><div class="date"><b>28</b><small>Oct</small></div><div><h4>Results of the half-yearly examination declared <span class="sample">Sample</span></h4><p>Students can check results with their roll number.</p></div></a>
+        <a class="news-item reveal" href="news.html"><div class="date"><b>18</b><small>Nov</small></div><div><h4>Annual examination timetable released <span class="sample">Sample</span></h4><p>Full timetable for all classes is available to download as PDF.</p></div></a>
+        <a class="news-item reveal" href="magazines.html"><div class="date"><b>12</b><small>Nov</small></div><div><h4>New issue of Monthly Darul Uloom now online <span class="sample">Sample</span></h4><p>Read online or download the complete issue.</p></div></a>
+        <a class="news-item reveal" href="magazines.html"><div class="date"><b>05</b><small>Nov</small></div><div><h4>Al-Da'i: latest Arabic issue published <span class="sample">Sample</span></h4><p>Articles on scholarship, history and current affairs.</p></div></a>
+        <a class="news-item reveal" href="admission.html"><div class="date"><b>28</b><small>Oct</small></div><div><h4>Results of the half-yearly examination declared <span class="sample">Sample</span></h4><p>Students can check results with their roll number.</p></div></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== Magazines ===== -->
-<section id="magazines">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow" data-i="mag_eyebrow">Periodicals</div>
-        <h2 data-i="mag_title">Magazines</h2>
-        <p class="sec-sub" data-i="mag_sub">Every issue, fully archived and searchable — read online or download.</p>
-      </div>
-    </div>
-    <div class="mag-grid">
-      <article class="mag reveal">
-        <div class="cover"><img src="assets/seal-cream.png" alt=""><div class="title-ur">ماہنامہ دارالعلوم</div><small>MONTHLY · URDU</small></div>
-        <h3 data-i="mag1">Monthly Darul Uloom</h3>
-        <p data-i="mag1_d">The Urdu monthly journal of Darul Uloom Deoband.</p>
-        <div class="row"><a class="btn btn-line" href="https://darululoom-deoband.com/urdumagazine" data-i="read_issue">Latest issue</a><a class="btn btn-line" style="border-color:var(--line)" href="#magazines" data-i="archive">Archive</a></div>
-      </article>
-      <article class="mag reveal">
-        <div class="cover brick"><img src="assets/seal-cream.png" alt=""><div class="title-ar">مجلة الداعي</div><small>MONTHLY · ARABIC</small></div>
-        <h3 data-i="mag2">Al-Da'i</h3>
-        <p data-i="mag2_d">The Arabic monthly magazine of Darul Uloom.</p>
-        <div class="row"><a class="btn btn-line" href="https://darululoom-deoband.com/arabicmagazine" data-i="read_issue">Latest issue</a><a class="btn btn-line" style="border-color:var(--line)" href="#magazines" data-i="archive">Archive</a></div>
-      </article>
-      <article class="mag reveal">
-        <div class="cover navy"><img src="assets/seal-cream.png" alt=""><div class="title-ar">النهضة الأدبية</div><small>ARABIC · LITERARY</small></div>
-        <h3 data-i="mag3">Al-Nahdah al-Adabiyyah</h3>
-        <p data-i="mag3_d">Arabic literary magazine.</p>
-        <div class="row"><a class="btn btn-line" href="https://darululoom-deoband.com/arabicmagazine2" data-i="read_issue">Latest issue</a><a class="btn btn-line" style="border-color:var(--line)" href="#magazines" data-i="archive">Archive</a></div>
-      </article>
-    </div>
-    <form class="mag-search reveal" onsubmit="event.preventDefault();toast(T('toast_search'))">
-      <label for="magq" data-i="search_archive">Search the archive</label>
-      <input class="field" id="magq" style="flex:1;min-width:200px" data-iph="mag_ph" placeholder="Title, author or topic">
-      <select class="field" aria-label="Magazine"><option data-i="all_mags">All magazines</option><option>Monthly Darul Uloom</option><option>Al-Da'i</option><option>Al-Nahdah al-Adabiyyah</option></select>
-      <select class="field" aria-label="Year"><option data-i="any_year">Any year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select>
-      <button class="btn btn-brick" data-i="search_btn">Search</button>
-    </form>
-  </div>
-</section>
-
-<!-- ===== Library ===== -->
-<section class="library" id="library">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow" data-i="lib_eyebrow">Books &amp; treatises</div>
-        <h2 data-i="lib_title">Digital library</h2>
-        <p class="sec-sub" data-i="lib_sub">Browse PDF books by language and subject. Try the filters — this part already works.</p>
-      </div>
-      <a class="link-more" style="color:var(--gold-300)" href="https://darululoom-deoband.com/books"><span data-i="browse_all">Browse all books</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="lib-bar reveal">
-      <input class="field" id="libq" type="search" data-iph="lib_ph" placeholder="Search by title or author…" aria-label="Search books">
-      <div class="chips-row" id="langChips">
-        <button class="chip" data-l="all" aria-pressed="true" data-i="all">All</button>
-        <button class="chip" data-l="ur" aria-pressed="false">اردو</button>
-        <button class="chip" data-l="ar" aria-pressed="false">العربية</button>
-        <button class="chip" data-l="hi" aria-pressed="false">हिन्दी</button>
-        <button class="chip" data-l="en" aria-pressed="false">English</button>
-      </div>
-      <select class="field" id="libcat" aria-label="Subject">
-        <option value="all" data-i="all_subjects">All subjects</option>
-        <option value="history" data-i="c_history">History</option>
-        <option value="hadith" data-i="c_hadith">Hadith</option>
-        <option value="fiqh" data-i="c_fiqh">Fiqh</option>
-        <option value="tafsir" data-i="c_tafsir">Tafsir</option>
-        <option value="seerah" data-i="c_seerah">Seerah</option>
-      </select>
-    </div>
-    <div class="books" id="books"></div>
-  </div>
-</section>
-
-<!-- ===== Fatwa + Academics ===== -->
-<section id="fatwa">
-  <div class="wrap duo">
-    <div class="panel reveal">
-      <img class="watermark" src="assets/seal-green.png" alt="">
-      <div class="eyebrow" data-i="fatwa_eyebrow">Dar al-Ifta</div>
-      <h3 data-i="fatwa_title">Ask a question</h3>
-      <p data-i="fatwa_sub">Submit your question online, get a reference number, and follow it until the answer is published.</p>
-      <form class="form" id="fatwaForm">
-        <div class="two">
-          <label><span data-i="f_name">Name</span><input class="field" required></label>
-          <label><span data-i="f_country">City / Country</span><input class="field"></label>
-        </div>
-        <div class="two">
-          <label><span data-i="f_lang">Language</span><select class="field"><option>اردو</option><option>العربية</option><option>हिन्दी</option><option>English</option></select></label>
-          <label><span data-i="f_cat">Subject</span><select class="field"><option data-i="c_ibadat">Worship</option><option data-i="c_muamalat">Transactions</option><option data-i="c_nikah">Marriage &amp; family</option><option data-i="c_other">Other</option></select></label>
-        </div>
-        <label><span data-i="f_q">Your question</span><textarea class="field" required></textarea></label>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-          <button class="btn btn-brick" type="submit" data-i="f_submit">Submit question</button>
-          <a href="#fatwa" class="link-more" onclick="toast(T('toast_track'));return false" data-i="f_track">Track a question</a>
-        </div>
-      </form>
-    </div>
-
-    <div class="panel reveal" id="academics">
-      <img class="watermark" src="assets/seal-green.png" alt="">
-      <div class="eyebrow" data-i="acad_eyebrow">Academics</div>
-      <h3 data-i="acad_title">Admission &amp; results</h3>
-      <p data-i="acad_sub">The whole admission process online — from registration to your result.</p>
-      <div class="steps">
-        <div data-i="st1">Register online</div>
-        <div data-i="st2">Upload documents</div>
-        <div data-i="st3">Entrance test</div>
-        <div data-i="st4">Result &amp; enrolment</div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px">
-        <a class="btn btn-brick" href="https://darululoom-deoband.com/admission" data-i="apply">Apply for admission</a>
-        <a class="btn btn-line" href="https://darululoom-deoband.com/admission" data-i="prospectus">Admission guide (PDF)</a>
-      </div>
-      <form class="form" id="resultForm" style="border-top:1px solid var(--line);padding-top:22px">
-        <label><span data-i="check_result">Check your result</span>
-          <div style="display:flex;gap:10px"><input class="field" style="flex:1" data-iph="roll_ph" placeholder="Enter roll number" required inputmode="numeric"><button class="btn btn-gold" data-i="view">View</button></div>
-        </label>
-      </form>
-      <div class="result-box" id="resultBox" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Safeers ===== -->
-<section class="safeers" id="safeers">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow" data-i="saf_eyebrow">Official representatives</div>
-        <h2 data-i="saf_title">Safeers directory</h2>
-        <p class="sec-sub" data-i="saf_sub">Check that a representative is authorised before you give. Search by state or district.</p>
-      </div>
-    </div>
-    <div class="saf-wrap">
-      <div class="saf-filter reveal">
-        <h3 data-i="find_safeer">Find a Safeer</h3>
-        <select class="field" id="safState" aria-label="State"><option value="all" data-i="all_states">All states</option></select>
-        <input class="field" id="safQ" data-iph="saf_ph" placeholder="District or name" aria-label="Search Safeers">
-        <div class="note" data-i="saf_note">Names and phone numbers here are placeholders. The live directory will come from the CMS.</div>
-      </div>
-      <div class="saf-list" id="safList"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Media ===== -->
-<section id="media">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow" data-i="media_eyebrow">Gallery</div>
-        <h2 data-i="media_title">Photos, audio &amp; video</h2>
-      </div>
-      <a class="link-more" href="https://darululoom-deoband.com/photogallery"><span data-i="full_gallery">Full gallery</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="gallery reveal" id="gallery">
-      <figure class="big" tabindex="0"><img src="assets/photos/masjid-rashid.jpg" alt="Masjid Rashid" loading="lazy"><figcaption>Masjid Rashid</figcaption></figure>
-      <figure tabindex="0"><img src="assets/photos/gateway.jpg" alt="Gateway with arches" loading="lazy"><figcaption>Gateway</figcaption></figure>
-      <figure class="tall" tabindex="0"><img src="assets/photos/arcade.jpg" alt="Masjid seen through an arcade" loading="lazy"><figcaption>Through the arcade</figcaption></figure>
-      <figure tabindex="0"><img src="assets/photos/library.jpg" alt="Library building" loading="lazy"><figcaption>Library building</figcaption></figure>
-      <figure tabindex="0"><img src="assets/photos/new-block.jpg" alt="New academic block" loading="lazy"><figcaption>Academic block</figcaption></figure>
-      <figure tabindex="0"><img src="assets/photos/campus.jpg" alt="Campus from above" loading="lazy"><figcaption>Campus</figcaption></figure>
-      <figure tabindex="0"><img src="assets/photos/courtyard.jpg" alt="Courtyard seen through an arch" loading="lazy"><figcaption>The old courtyard</figcaption></figure>
-      <figure tabindex="0"><img src="assets/photos/main-building.jpg" alt="Historic main building" loading="lazy"><figcaption>Main building</figcaption></figure>
-    </div>
-    <div class="media-row">
-      <div class="audio reveal" id="audio"></div>
-      <div class="video reveal">
-        <div class="vc">
-          <button class="vbtn" aria-label="Play video" onclick="toast(T('toast_video'))"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
-          <b style="font-size:20px" data-i="video_title">Video library</b>
-          <span style="color:#d6e2dc;font-size:14px" data-i="video_sub">Lectures and events, organised by speaker and topic</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Support ===== -->
 <section class="support" id="support">
   <div class="wrap support-grid">
     <div class="reveal">
@@ -788,22 +191,6 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- ===== Publications ===== -->
-<section id="publications">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow" data-i="pub_eyebrow">Maktaba</div>
-        <h2 data-i="pub_title">Publications</h2>
-        <p class="sec-sub" data-i="pub_sub">Books published by Darul Uloom. Send an order enquiry online.</p>
-      </div>
-      <a class="link-more" href="https://darululoom-deoband.com/publications"><span data-i="all_pubs">All publications</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="pub-grid" id="pubs"></div>
-  </div>
-</section>
-
-<!-- ===== Rabta ===== -->
 <section class="rabta" id="rabta">
   <div class="wrap reveal">
     <img src="assets/seal-color.png" alt="">
@@ -827,15 +214,15 @@ footer a:hover{color:#fff}
       </div>
       <div>
         <h5 data-i="ft_inst">Institution</h5>
-        <ul><li><a href="#about" data-i="nav_about">About</a></li><li><a href="#news" data-i="nav_news">News</a></li><li><a href="#safeers" data-i="nav_safeers">Safeers</a></li><li><a href="#rabta" data-i="q_rabta">Rabta Madaris</a></li><li><a href="#support" data-i="view_budget">Accounts &amp; budget</a></li></ul>
+        <ul><li><a href="about.html" data-i="nav_about">About</a></li><li><a href="news.html" data-i="nav_news">News</a></li><li><a href="safeers.html" data-i="nav_safeers">Safeers</a></li><li><a href="index.html#rabta" data-i="q_rabta">Rabta Madaris</a></li><li><a href="donate.html" data-i="view_budget">Accounts &amp; budget</a></li></ul>
       </div>
       <div>
         <h5 data-i="ft_know">Knowledge</h5>
-        <ul><li><a href="#library" data-i="nav_library">Library</a></li><li><a href="#magazines" data-i="nav_magazines">Magazines</a></li><li><a href="https://darululoom-deoband.com/urduarticles" data-i="ur_articles">Urdu articles</a></li><li><a href="https://darululoom-deoband.com/arabicarticles" data-i="ar_articles">Arabic articles</a></li><li><a href="#fatwa" data-i="nav_fatwa">Fatwa</a></li></ul>
+        <ul><li><a href="library.html" data-i="nav_library">Library</a></li><li><a href="magazines.html" data-i="nav_magazines">Magazines</a></li><li><a href="https://darululoom-deoband.com/urduarticles" data-i="ur_articles">Urdu articles</a></li><li><a href="https://darululoom-deoband.com/arabicarticles" data-i="ar_articles">Arabic articles</a></li><li><a href="fatwa.html" data-i="nav_fatwa">Fatwa</a></li></ul>
       </div>
       <div>
         <h5 data-i="ft_students">Students</h5>
-        <ul><li><a href="#academics" data-i="q_admission">Admission</a></li><li><a href="#academics" data-i="q_results">Results</a></li><li><a href="#publications" data-i="pub_title">Publications</a></li><li><a href="#media" data-i="nav_media">Media</a></li><li><a href="#support" data-i="donate">Donate</a></li></ul>
+        <ul><li><a href="admission.html" data-i="q_admission">Admission</a></li><li><a href="admission.html" data-i="q_results">Results</a></li><li><a href="publications.html" data-i="pub_title">Publications</a></li><li><a href="media.html" data-i="nav_media">Media</a></li><li><a href="donate.html" data-i="donate">Donate</a></li></ul>
       </div>
     </div>
     <div class="foot-bottom">
@@ -857,7 +244,7 @@ footer a:hover{color:#fff}
     <button class="close" data-close aria-label="Close">×</button>
     <div class="eyebrow">Design concept · 2026</div>
     <h2 id="dTitle">How this concept answers the RFP</h2>
-    <p style="color:var(--muted)">This is a working homepage prototype for the new Darul Uloom Deoband website. Every section here maps to a module in the RFP. Each one will be an editable content type in the CMS, so staff can update it without technical knowledge.</p>
+    <p style="color:var(--muted)">This is a working prototype of the new Darul Uloom Deoband website. Every page here maps to a module in the RFP. Each one will be an editable content type in the CMS, so staff can update it without technical knowledge.</p>
 
     <h3>Design expectations</h3>
     <ul class="checks">
@@ -886,333 +273,6 @@ footer a:hover{color:#fff}
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo"><button aria-label="Close">×</button><img alt=""><div id="lbcap"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script>
-/* ================= Translations ================= */
-const I18N = {
-  skip:{en:"Skip to content",ur:"مواد پر جائیں",ar:"انتقل إلى المحتوى",hi:"सामग्री पर जाएँ"},
-  place:{en:"Deoband, Saharanpur, Uttar Pradesh, India",ur:"دیوبند، سہارنپور، اتر پردیش، ہندوستان",ar:"ديوبند، سهارنفور، أتر برديش، الهند",hi:"देवबंद, सहारनपुर, उत्तर प्रदेश, भारत"},
-  nav_about:{en:"About",ur:"تعارف",ar:"عن الجامعة",hi:"परिचय"},
-  nav_news:{en:"News",ur:"خبریں",ar:"الأخبار",hi:"समाचार"},
-  nav_academics:{en:"Admission",ur:"داخلہ",ar:"القبول",hi:"दाख़िला"},
-  nav_library:{en:"Library",ur:"کتب خانہ",ar:"المكتبة",hi:"पुस्तकालय"},
-  nav_magazines:{en:"Magazines",ur:"رسائل",ar:"المجلات",hi:"पत्रिकाएँ"},
-  nav_fatwa:{en:"Fatwa",ur:"دارالافتاء",ar:"دار الإفتاء",hi:"फ़तवा"},
-  nav_media:{en:"Media",ur:"میڈیا",ar:"الوسائط",hi:"मीडिया"},
-  nav_safeers:{en:"Safeers",ur:"سفراء",ar:"السفراء",hi:"सफ़ीर"},
-  donate:{en:"Donate",ur:"تعاون کریں",ar:"تبرّع",hi:"दान करें"},
-  hero_kicker:{en:"Al-Jamiah al-Islamiyah · Est. 1866 / 1283 AH",ur:"الجامعۃ الاسلامیہ · قیام ۱۲۸۳ھ / ۱۸۶۶ء",ar:"الجامعة الإسلامية · تأسست ١٢٨٣هـ / ١٨٦٦م",hi:"अल-जामिआ अल-इस्लामिया · स्थापना 1866"},
-  search_ph:{en:"Search articles, books, fatawa, news…",ur:"مضامین، کتب، فتاویٰ اور خبریں تلاش کریں…",ar:"ابحث في المقالات والكتب والفتاوى والأخبار…",hi:"लेख, किताबें, फ़तवे, ख़बरें खोजें…"},
-  search_btn:{en:"Search",ur:"تلاش",ar:"بحث",hi:"खोजें"},
-  s_all:{en:"Everything",ur:"سب میں",ar:"الكل",hi:"सब में"},
-  s_articles:{en:"Articles",ur:"مضامین",ar:"المقالات",hi:"लेख"},
-  s_books:{en:"Books",ur:"کتب",ar:"الكتب",hi:"किताबें"},
-  s_fatawa:{en:"Fatawa",ur:"فتاویٰ",ar:"الفتاوى",hi:"फ़तवे"},
-  s_mags:{en:"Magazines",ur:"رسائل",ar:"المجلات",hi:"पत्रिकाएँ"},
-  popular:{en:"Popular:",ur:"مقبول:",ar:"الأكثر طلبًا:",hi:"लोकप्रिय:"},
-  tarikh:{en:"Tarikh Darul Uloom",ur:"تاریخ دارالعلوم",ar:"تاريخ دار العلوم",hi:"तारीख़ दारुल उलूम"},
-  q_admission:{en:"Admission",ur:"داخلہ",ar:"القبول",hi:"दाख़िला"},
-  q_results:{en:"Results",ur:"نتائج امتحانات",ar:"النتائج",hi:"परिणाम"},
-  q_fatwa:{en:"Ask a question",ur:"سوال پوچھیں",ar:"اسأل سؤالاً",hi:"प्रश्न पूछें"},
-  q_library:{en:"Digital library",ur:"ڈیجیٹل کتب خانہ",ar:"المكتبة الرقمية",hi:"डिजिटल पुस्तकालय"},
-  q_magazines:{en:"Magazines",ur:"رسائل و جرائد",ar:"المجلات",hi:"पत्रिकाएँ"},
-  q_donate:{en:"Online donation",ur:"آن لائن تعاون",ar:"التبرع الإلكتروني",hi:"ऑनलाइन दान"},
-  q_safeers:{en:"Safeers",ur:"سفرائے دارالعلوم",ar:"السفراء",hi:"सफ़ीर"},
-  q_rabta:{en:"Rabta Madaris",ur:"رابطہ مدارس",ar:"رابطة المدارس",hi:"राब्ता मदारिस"},
-  about_eyebrow:{en:"Since 1866",ur:"۱۸۶۶ء سے",ar:"منذ ١٨٦٦م",hi:"1866 से"},
-  about_title:{en:"About Darul Uloom Deoband",ur:"تعارف دارالعلوم دیوبند",ar:"نبذة عن دار العلوم ديوبند",hi:"दारुल उलूम देवबंद का परिचय"},
-  about_p1:{en:"Founded in 1866 in the town of Deoband, Darul Uloom began its teaching in the courtyard of the Chhatta Masjid, beneath a pomegranate tree. From those humble beginnings it has grown into one of the most influential centres of Islamic learning in the Indian subcontinent and far beyond.",
-    ur:"۱۸۶۶ء میں قصبہ دیوبند میں قائم ہونے والے دارالعلوم کی تعلیم کا آغاز چھتہ مسجد کے صحن میں انار کے ایک درخت کے سائے میں ہوا۔ اسی سادہ آغاز سے یہ برصغیر اور اس سے باہر علومِ اسلامیہ کے سب سے مؤثر مراکز میں سے ایک بن گیا۔",
-    ar:"تأسست دار العلوم في بلدة ديوبند عام ١٨٦٦م، وبدأت دروسها في فناء مسجد «چھتہ» تحت شجرة رمان. ومن تلك البداية المتواضعة غدت من أعظم مراكز العلوم الإسلامية تأثيرًا في شبه القارة الهندية وخارجها.",
-    hi:"1866 में देवबंद क़स्बे में स्थापित दारुल उलूम की पढ़ाई छत्ता मस्जिद के आँगन में अनार के एक पेड़ के नीचे शुरू हुई। इसी सादा शुरुआत से यह भारतीय उपमहाद्वीप और उससे बाहर इस्लामी इल्म के सबसे प्रभावशाली केंद्रों में से एक बन गया।"},
-  f1:{en:"Founded",ur:"سنِ قیام",ar:"سنة التأسيس",hi:"स्थापना"},
-  f2:{en:"Hijri year",ur:"ہجری",ar:"هجري",hi:"हिजरी वर्ष"},
-  f3:{en:"Website languages",ur:"زبانیں",ar:"لغات الموقع",hi:"भाषाएँ"},
-  about_read:{en:"Read the introduction in your language:",ur:"اپنی زبان میں تعارف پڑھیں:",ar:"اقرأ التعريف بلغتك:",hi:"अपनी भाषा में परिचय पढ़ें:"},
-  news_eyebrow:{en:"Latest from the campus",ur:"تازہ ترین",ar:"آخر المستجدات",hi:"ताज़ा ख़बरें"},
-  news_title:{en:"News & announcements",ur:"خبریں اور اعلانات",ar:"الأخبار والإعلانات",hi:"समाचार और घोषणाएँ"},
-  all_news:{en:"All news",ur:"تمام خبریں",ar:"كل الأخبار",hi:"सभी समाचार"},
-  tag_announce:{en:"Announcement",ur:"اعلان",ar:"إعلان",hi:"घोषणा"},
-  mag_eyebrow:{en:"Periodicals",ur:"رسائل و جرائد",ar:"الدوريات",hi:"पत्रिकाएँ"},
-  mag_title:{en:"Magazines",ur:"رسائل",ar:"المجلات",hi:"पत्रिकाएँ"},
-  mag_sub:{en:"Every issue, fully archived and searchable — read online or download.",ur:"ہر شمارہ محفوظ اور قابلِ تلاش — آن لائن پڑھیں یا ڈاؤن لوڈ کریں۔",ar:"جميع الأعداد مؤرشفة وقابلة للبحث — اقرأ عبر الإنترنت أو حمّلها.",hi:"हर अंक संग्रहीत और खोजने योग्य — ऑनलाइन पढ़ें या डाउनलोड करें।"},
-  mag1:{en:"Monthly Darul Uloom",ur:"ماہنامہ دارالعلوم",ar:"مجلة دار العلوم الشهرية",hi:"माहनामा दारुल उलूम"},
-  mag1_d:{en:"The Urdu monthly journal of Darul Uloom Deoband.",ur:"دارالعلوم دیوبند کا اردو ماہنامہ۔",ar:"المجلة الشهرية الأردية لدار العلوم ديوبند.",hi:"दारुल उलूम देवबंद की उर्दू मासिक पत्रिका।"},
-  mag2:{en:"Al-Da'i",ur:"الداعی",ar:"الداعي",hi:"अद-दाई"},
-  mag2_d:{en:"The Arabic monthly magazine of Darul Uloom.",ur:"دارالعلوم کا عربی ماہنامہ۔",ar:"المجلة العربية الشهرية لدار العلوم.",hi:"दारुल उलूम की अरबी मासिक पत्रिका।"},
-  mag3:{en:"Al-Nahdah al-Adabiyyah",ur:"النہضۃ الادبیہ",ar:"النهضة الأدبية",hi:"अन-नहज़ा अल-अदबिय्या"},
-  mag3_d:{en:"Arabic literary magazine.",ur:"عربی ادبی مجلہ۔",ar:"مجلة أدبية عربية.",hi:"अरबी साहित्यिक पत्रिका।"},
-  read_issue:{en:"Latest issue",ur:"تازہ شمارہ",ar:"العدد الأخير",hi:"नया अंक"},
-  archive:{en:"Archive",ur:"آرکائیو",ar:"الأرشيف",hi:"संग्रह"},
-  search_archive:{en:"Search the archive",ur:"آرکائیو میں تلاش",ar:"ابحث في الأرشيف",hi:"संग्रह में खोजें"},
-  mag_ph:{en:"Title, author or topic",ur:"عنوان، مصنف یا موضوع",ar:"العنوان أو الكاتب أو الموضوع",hi:"शीर्षक, लेखक या विषय"},
-  all_mags:{en:"All magazines",ur:"تمام رسائل",ar:"كل المجلات",hi:"सभी पत्रिकाएँ"},
-  any_year:{en:"Any year",ur:"کوئی بھی سال",ar:"أي سنة",hi:"कोई भी वर्ष"},
-  lib_eyebrow:{en:"Books & treatises",ur:"کتب و رسائل",ar:"الكتب والرسائل",hi:"किताबें और रिसाले"},
-  lib_title:{en:"Digital library",ur:"ڈیجیٹل کتب خانہ",ar:"المكتبة الرقمية",hi:"डिजिटल पुस्तकालय"},
-  lib_sub:{en:"Browse PDF books by language and subject. Try the filters — this part already works.",ur:"زبان اور موضوع کے لحاظ سے پی ڈی ایف کتب دیکھیں۔",ar:"تصفح كتب PDF حسب اللغة والموضوع.",hi:"भाषा और विषय के अनुसार PDF किताबें देखें।"},
-  browse_all:{en:"Browse all books",ur:"تمام کتب",ar:"كل الكتب",hi:"सभी किताबें"},
-  lib_ph:{en:"Search by title or author…",ur:"عنوان یا مصنف سے تلاش کریں…",ar:"ابحث بالعنوان أو المؤلف…",hi:"शीर्षक या लेखक से खोजें…"},
-  all:{en:"All",ur:"سب",ar:"الكل",hi:"सभी"},
-  all_subjects:{en:"All subjects",ur:"تمام موضوعات",ar:"كل الموضوعات",hi:"सभी विषय"},
-  c_history:{en:"History",ur:"تاریخ",ar:"التاريخ",hi:"इतिहास"},
-  c_hadith:{en:"Hadith",ur:"حدیث",ar:"الحديث",hi:"हदीस"},
-  c_fiqh:{en:"Fiqh",ur:"فقہ",ar:"الفقه",hi:"फ़िक़्ह"},
-  c_tafsir:{en:"Tafsir",ur:"تفسیر",ar:"التفسير",hi:"तफ़सीर"},
-  c_seerah:{en:"Seerah",ur:"سیرت",ar:"السيرة",hi:"सीरत"},
-  no_books:{en:"No books match these filters.",ur:"ان فلٹرز کے مطابق کوئی کتاب نہیں ملی۔",ar:"لا توجد كتب مطابقة.",hi:"इन फ़िल्टरों से कोई किताब नहीं मिली।"},
-  fatwa_eyebrow:{en:"Dar al-Ifta",ur:"دارالافتاء",ar:"دار الإفتاء",hi:"दारुल इफ़्ता"},
-  fatwa_title:{en:"Ask a question",ur:"سوال بھیجیں",ar:"أرسل سؤالك",hi:"प्रश्न भेजें"},
-  fatwa_sub:{en:"Submit your question online, get a reference number, and follow it until the answer is published.",ur:"اپنا سوال آن لائن بھیجیں، حوالہ نمبر حاصل کریں اور جواب تک اس کی کیفیت معلوم کریں۔",ar:"أرسل سؤالك عبر الإنترنت، واحصل على رقم مرجعي، وتابع حالته حتى نشر الجواب.",hi:"अपना प्रश्न ऑनलाइन भेजें, संदर्भ संख्या पाएँ और जवाब आने तक उसकी स्थिति देखें।"},
-  f_name:{en:"Name",ur:"نام",ar:"الاسم",hi:"नाम"},
-  f_country:{en:"City / Country",ur:"شہر / ملک",ar:"المدينة / الدولة",hi:"शहर / देश"},
-  f_lang:{en:"Language",ur:"زبان",ar:"اللغة",hi:"भाषा"},
-  f_cat:{en:"Subject",ur:"موضوع",ar:"الموضوع",hi:"विषय"},
-  c_ibadat:{en:"Worship",ur:"عبادات",ar:"العبادات",hi:"इबादात"},
-  c_muamalat:{en:"Transactions",ur:"معاملات",ar:"المعاملات",hi:"मुआमलात"},
-  c_nikah:{en:"Marriage & family",ur:"نکاح و طلاق",ar:"النكاح والأسرة",hi:"निकाह और परिवार"},
-  c_other:{en:"Other",ur:"دیگر",ar:"أخرى",hi:"अन्य"},
-  f_q:{en:"Your question",ur:"آپ کا سوال",ar:"سؤالك",hi:"आपका प्रश्न"},
-  f_submit:{en:"Submit question",ur:"سوال بھیجیں",ar:"أرسل السؤال",hi:"प्रश्न भेजें"},
-  f_track:{en:"Track a question",ur:"سوال کی کیفیت",ar:"تتبع سؤالاً",hi:"प्रश्न की स्थिति"},
-  acad_eyebrow:{en:"Academics",ur:"تعلیمات",ar:"الشؤون التعليمية",hi:"तालीम"},
-  acad_title:{en:"Admission & results",ur:"داخلہ و نتائج امتحانات",ar:"القبول والنتائج",hi:"दाख़िला और परिणाम"},
-  acad_sub:{en:"The whole admission process online — from registration to your result.",ur:"داخلے کا مکمل عمل آن لائن — اندراج سے نتیجے تک۔",ar:"إجراءات القبول كاملةً عبر الإنترنت — من التسجيل إلى النتيجة.",hi:"दाख़िले की पूरी प्रक्रिया ऑनलाइन — पंजीकरण से नतीजे तक।"},
-  st1:{en:"Register online",ur:"آن لائن اندراج",ar:"التسجيل",hi:"ऑनलाइन पंजीकरण"},
-  st2:{en:"Upload documents",ur:"دستاویزات",ar:"رفع الوثائق",hi:"दस्तावेज़"},
-  st3:{en:"Entrance test",ur:"داخلہ امتحان",ar:"اختبار القبول",hi:"प्रवेश परीक्षा"},
-  st4:{en:"Result & enrolment",ur:"نتیجہ و داخلہ",ar:"النتيجة والالتحاق",hi:"नतीजा और दाख़िला"},
-  apply:{en:"Apply for admission",ur:"داخلہ فارم",ar:"قدّم طلب القبول",hi:"दाख़िला फ़ॉर्म"},
-  prospectus:{en:"Admission guide (PDF)",ur:"رہنمائے داخلہ (PDF)",ar:"دليل القبول (PDF)",hi:"दाख़िला गाइड (PDF)"},
-  check_result:{en:"Check your result",ur:"اپنا نتیجہ دیکھیں",ar:"اطّلع على نتيجتك",hi:"अपना परिणाम देखें"},
-  roll_ph:{en:"Enter roll number",ur:"رول نمبر درج کریں",ar:"أدخل رقم الجلوس",hi:"रोल नंबर डालें"},
-  view:{en:"View",ur:"دیکھیں",ar:"عرض",hi:"देखें"},
-  saf_eyebrow:{en:"Official representatives",ur:"مستند نمائندے",ar:"الممثلون المعتمدون",hi:"आधिकारिक प्रतिनिधि"},
-  saf_title:{en:"Safeers directory",ur:"سفرائے دارالعلوم",ar:"دليل السفراء",hi:"सफ़ीर निर्देशिका"},
-  saf_sub:{en:"Check that a representative is authorised before you give. Search by state or district.",ur:"تعاون سے پہلے سفیر کی تصدیق کریں۔ ریاست یا ضلع سے تلاش کریں۔",ar:"تحقّق من اعتماد السفير قبل التبرع. ابحث حسب الولاية أو المديرية.",hi:"दान से पहले सफ़ीर की पुष्टि करें। राज्य या ज़िले से खोजें।"},
-  find_safeer:{en:"Find a Safeer",ur:"سفیر تلاش کریں",ar:"ابحث عن سفير",hi:"सफ़ीर खोजें"},
-  all_states:{en:"All states",ur:"تمام ریاستیں",ar:"كل الولايات",hi:"सभी राज्य"},
-  saf_ph:{en:"District or name",ur:"ضلع یا نام",ar:"المديرية أو الاسم",hi:"ज़िला या नाम"},
-  saf_note:{en:"Names and phone numbers here are placeholders. The live directory will come from the CMS.",ur:"یہ نام اور نمبر صرف نمونہ ہیں؛ اصل فہرست CMS سے آئے گی۔",ar:"الأسماء والأرقام هنا للعرض فقط؛ وستأتي القائمة الفعلية من نظام إدارة المحتوى.",hi:"ये नाम और नंबर केवल नमूना हैं; असली सूची CMS से आएगी।"},
-  verified:{en:"Verified",ur:"مصدقہ",ar:"معتمد",hi:"सत्यापित"},
-  media_eyebrow:{en:"Gallery",ur:"گیلری",ar:"المعرض",hi:"गैलरी"},
-  media_title:{en:"Photos, audio & video",ur:"تصاویر، آڈیو اور ویڈیو",ar:"الصور والصوتيات والمرئيات",hi:"फ़ोटो, ऑडियो और वीडियो"},
-  full_gallery:{en:"Full gallery",ur:"مکمل گیلری",ar:"المعرض كاملاً",hi:"पूरी गैलरी"},
-  video_title:{en:"Video library",ur:"ویڈیو لائبریری",ar:"مكتبة المرئيات",hi:"वीडियो लाइब्रेरी"},
-  video_sub:{en:"Lectures and events, organised by speaker and topic",ur:"خطابات و تقاریب، مقرر اور موضوع کے لحاظ سے",ar:"المحاضرات والفعاليات مصنفة حسب المتحدث والموضوع",hi:"वक्ता और विषय के अनुसार बयान और कार्यक्रम"},
-  sup_eyebrow:{en:"Support",ur:"تعاون",ar:"الدعم",hi:"सहयोग"},
-  sup_title:{en:"Support Darul Uloom",ur:"دارالعلوم کا تعاون کیجیے",ar:"ادعم دار العلوم",hi:"दारुल उलूम का सहयोग करें"},
-  sup_p:{en:"Online donation, bank account details and budget.",ur:"آن لائن ڈونیشن، بینک اکاؤنٹس اور بجٹ۔",ar:"التبرع الإلكتروني والحسابات البنكية والميزانية.",hi:"ऑनलाइन दान, बैंक खाते और बजट।"},
-  give_online:{en:"Give online",ur:"آن لائن تعاون",ar:"تبرّع إلكترونيًا",hi:"ऑनलाइन दान"},
-  view_budget:{en:"Accounts & budget",ur:"بینک اکاؤنٹس و بجٹ",ar:"الحسابات والميزانية",hi:"खाते और बजट"},
-  quick_give:{en:"Quick donation",ur:"فوری تعاون",ar:"تبرّع سريع",hi:"त्वरित दान"},
-  other:{en:"Other",ur:"دیگر",ar:"مبلغ آخر",hi:"अन्य"},
-  bank_details:{en:"Bank transfer",ur:"بینک ٹرانسفر",ar:"التحويل البنكي",hi:"बैंक ट्रांसफ़र"},
-  b_name:{en:"Account name",ur:"اکاؤنٹ کا نام",ar:"اسم الحساب",hi:"खाते का नाम"},
-  b_bank:{en:"Bank",ur:"بینک",ar:"البنك",hi:"बैंक"},
-  b_acc:{en:"Account no.",ur:"اکاؤنٹ نمبر",ar:"رقم الحساب",hi:"खाता संख्या"},
-  continue:{en:"Continue to secure payment",ur:"محفوظ ادائیگی کی طرف",ar:"متابعة الدفع الآمن",hi:"सुरक्षित भुगतान पर जाएँ"},
-  pub_eyebrow:{en:"Maktaba",ur:"مکتبہ",ar:"المكتبة",hi:"मकतबा"},
-  pub_title:{en:"Publications",ur:"مطبوعات",ar:"المطبوعات",hi:"प्रकाशन"},
-  pub_sub:{en:"Books published by Darul Uloom. Send an order enquiry online.",ur:"دارالعلوم کی شائع کردہ کتب — آن لائن آرڈر کی درخواست بھیجیں۔",ar:"إصدارات دار العلوم — أرسل طلب شراء عبر الإنترنت.",hi:"दारुल उलूम के प्रकाशन — ऑनलाइन ऑर्डर पूछताछ भेजें।"},
-  all_pubs:{en:"All publications",ur:"تمام مطبوعات",ar:"كل المطبوعات",hi:"सभी प्रकाशन"},
-  enquire:{en:"Enquire",ur:"معلومات",ar:"استفسار",hi:"पूछताछ"},
-  rabta_title:{en:"Rabita-e-Madaris-e-Islamia",ur:"رابطۂ مدارسِ اسلامیہ",ar:"رابطة المدارس الإسلامية",hi:"राबिता-ए-मदारिस-ए-इस्लामिया"},
-  rabta_sub:{en:"The network of affiliated madrasas: notices, member directory and registration.",ur:"ملحقہ مدارس کا نیٹ ورک: اعلانات، فہرستِ اراکین اور رجسٹریشن۔",ar:"شبكة المدارس المنتسبة: الإعلانات ودليل الأعضاء والتسجيل.",hi:"संबद्ध मदरसों का नेटवर्क: सूचनाएँ, सदस्य सूची और पंजीकरण।"},
-  visit:{en:"Visit Rabta",ur:"رابطہ دیکھیں",ar:"زيارة الرابطة",hi:"राब्ता देखें"},
-  foot_p:{en:"Al-Jamiah al-Islamiyah Darul Uloom Deoband, established 1866 (1283 AH).",ur:"الجامعۃ الاسلامیہ دارالعلوم دیوبند، قیام ۱۲۸۳ھ (۱۸۶۶ء)۔",ar:"الجامعة الإسلامية دار العلوم ديوبند، تأسست عام ١٢٨٣هـ (١٨٦٦م).",hi:"अल-जामिआ अल-इस्लामिया दारुल उलूम देवबंद, स्थापना 1866 (1283 हिजरी)।"},
-  ft_inst:{en:"Institution",ur:"ادارہ",ar:"المؤسسة",hi:"संस्था"},
-  ft_know:{en:"Knowledge",ur:"علمی ذخیرہ",ar:"المعرفة",hi:"इल्म"},
-  ft_students:{en:"Students",ur:"طلبہ",ar:"الطلاب",hi:"छात्र"},
-  ur_articles:{en:"Urdu articles",ur:"اردو مضامین",ar:"المقالات الأردية",hi:"उर्दू लेख"},
-  ar_articles:{en:"Arabic articles",ur:"عربی مضامین",ar:"المقالات العربية",hi:"अरबी लेख"},
-  rights:{en:"All rights reserved.",ur:"جملہ حقوق محفوظ ہیں۔",ar:"جميع الحقوق محفوظة.",hi:"सर्वाधिकार सुरक्षित।"},
-  toast_search:{en:"Demo: in the live site this searches every article, book, fatwa and magazine.",ur:"نمونہ: اصل ویب سائٹ میں یہاں تمام مواد میں تلاش ہوگی۔",ar:"عرض توضيحي: في الموقع الفعلي يتم البحث في جميع المحتويات.",hi:"डेमो: असली साइट में यहाँ सारी सामग्री में खोज होगी।"},
-  toast_fatwa:{en:"Question received. Your reference number is ",ur:"سوال موصول ہوگیا۔ آپ کا حوالہ نمبر: ",ar:"تم استلام السؤال. رقمك المرجعي: ",hi:"प्रश्न प्राप्त हुआ। आपकी संदर्भ संख्या: "},
-  toast_track:{en:"Demo: enter a reference number to see the status of a question.",ur:"نمونہ: حوالہ نمبر درج کر کے سوال کی کیفیت دیکھیں۔",ar:"عرض توضيحي: أدخل الرقم المرجعي لمعرفة حالة السؤال.",hi:"डेमो: संदर्भ संख्या डालकर प्रश्न की स्थिति देखें।"},
-  toast_donate:{en:"Demo: this would open the secure payment gateway.",ur:"نمونہ: یہاں محفوظ پیمنٹ گیٹ وے کھلے گا۔",ar:"عرض توضيحي: هنا تُفتح بوابة الدفع الآمنة.",hi:"डेमो: यहाँ सुरक्षित पेमेंट गेटवे खुलेगा।"},
-  toast_video:{en:"Demo: videos will play here from the media library.",ur:"نمونہ: یہاں میڈیا لائبریری سے ویڈیو چلیں گی۔",ar:"عرض توضيحي: ستُعرض المرئيات هنا.",hi:"डेमो: यहाँ मीडिया लाइब्रेरी से वीडियो चलेंगे।"},
-  toast_enquire:{en:"Demo: an order enquiry form opens here.",ur:"نمونہ: یہاں آرڈر فارم کھلے گا۔",ar:"عرض توضيحي: يُفتح هنا نموذج الطلب.",hi:"डेमो: यहाँ ऑर्डर फ़ॉर्म खुलेगा।"},
-  res_title:{en:"Sample result — roll no. ",ur:"نمونہ نتیجہ — رول نمبر ",ar:"نتيجة تجريبية — رقم الجلوس ",hi:"नमूना परिणाम — रोल नंबर "},
-  res_pass:{en:"Passed",ur:"کامیاب",ar:"ناجح",hi:"उत्तीर्ण"},
-  res_total:{en:"Result",ur:"نتیجہ",ar:"النتيجة",hi:"परिणाम"}
-};
-let LANG = "en";
-const T = k => (I18N[k] && (I18N[k][LANG] || I18N[k].en)) || k;
-
-function applyLang(l){
-  LANG = l;
-  const html = document.documentElement;
-  html.lang = l; html.dir = (l==="ur"||l==="ar") ? "rtl" : "ltr";
-  document.querySelectorAll("[data-i]").forEach(el => { const v = T(el.dataset.i); if (v) el.textContent = v; });
-  document.querySelectorAll("[data-iph]").forEach(el => el.placeholder = T(el.dataset.iph));
-  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===l));
-  renderBooks(); renderSafeers(); renderPubs(); renderAudio(); renderHijri();
-  try { localStorage.setItem("du-lang", l); } catch(e){}
-}
-document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
-
-/* ================= Hijri date ================= */
-function renderHijri(){
-  const el = document.getElementById("hijri");
-  try {
-    const loc = {en:"en-u-ca-islamic-umalqura",ur:"ur-u-ca-islamic-umalqura",ar:"ar-u-ca-islamic-umalqura",hi:"hi-u-ca-islamic-umalqura"}[LANG];
-    el.textContent = new Intl.DateTimeFormat(loc,{day:"numeric",month:"long",year:"numeric"}).format(new Date());
-  } catch(e){ el.textContent = ""; }
-}
-
-/* ================= Library ================= */
-const BOOKS = [
-  {t:"تاریخ دارالعلوم دیوبند", a:"Sayyid Mahboob Rizvi", l:"ur", c:"history", p:"2 vols", col:"#7d2e25"},
-  {t:"The History of the Dar al-Ulum Deoband", a:"Sayyid Mahboob Rizvi", l:"en", c:"history", p:"2 vols", col:"#0c3a2c"},
-  {t:"Dar al-'Ulum Deoband: A Brief Account", a:"Mufti Muhammad Zafiruddin Miftahi", l:"en", c:"history", p:"PDF", col:"#1d3557"},
-  {t:"صحيح البخاري", a:"Imam al-Bukhari", l:"ar", c:"hadith", p:"PDF", col:"#12503c"},
-  {t:"الهداية", a:"Burhan al-Din al-Marghinani", l:"ar", c:"fiqh", p:"PDF", col:"#5b3a1e"},
-  {t:"سیرت النبی ﷺ", a:"Shibli Nomani", l:"ur", c:"seerah", p:"PDF", col:"#0b4f6c"},
-  {t:"تفسیر عثمانی", a:"Shabbir Ahmad Usmani", l:"ur", c:"tafsir", p:"PDF", col:"#3d2b56"},
-  {t:"दारुल उलूम देवबंद: एक परिचय", a:"Darul Uloom", l:"hi", c:"history", p:"PDF", col:"#9a3b30"},
-  {t:"مشكاة المصابيح", a:"al-Khatib al-Tabrizi", l:"ar", c:"hadith", p:"PDF", col:"#2f4f3f"},
-  {t:"Islamic Rulings on Prayer", a:"Dar al-Ifta (sample)", l:"en", c:"fiqh", p:"PDF", col:"#6b4423"}
-];
-let libLang = "all";
-const LNAME = {ur:"اردو",ar:"العربية",hi:"हिन्दी",en:"English"};
-function renderBooks(){
-  const q = document.getElementById("libq").value.trim().toLowerCase();
-  const cat = document.getElementById("libcat").value;
-  const list = BOOKS.filter(b => (libLang==="all"||b.l===libLang) && (cat==="all"||b.c===cat) && (!q || (b.t+" "+b.a).toLowerCase().includes(q)));
-  const el = document.getElementById("books");
-  el.innerHTML = list.length ? list.map(b => `
-    <a class="book" href="https://darululoom-deoband.com/books" title="${b.t}">
-      <div class="spine" style="background:${b.col}">
-        <span class="ba">${LNAME[b.l]}</span>
-        <span class="bt ${b.l==="ar"?"ar":b.l==="ur"?"ur":""}" dir="auto">${b.t}</span>
-        <span class="ba">${b.a}</span>
-      </div>
-      <div class="meta"><span>${T("c_"+b.c)}</span><b>${b.p} ↓</b></div>
-    </a>`).join("") : `<div class="empty">${T("no_books")}</div>`;
-}
-document.getElementById("libq").addEventListener("input", renderBooks);
-document.getElementById("libcat").addEventListener("change", renderBooks);
-document.querySelectorAll("#langChips .chip").forEach(c => c.addEventListener("click", () => {
-  libLang = c.dataset.l;
-  document.querySelectorAll("#langChips .chip").forEach(x => x.setAttribute("aria-pressed", x===c));
-  renderBooks();
-}));
-
-/* ================= Safeers (placeholder data) ================= */
-const SAF = [
-  ["Uttar Pradesh","Saharanpur"],["Uttar Pradesh","Muzaffarnagar"],["Uttar Pradesh","Lucknow"],["Bihar","Darbhanga"],
-  ["Gujarat","Surat"],["Maharashtra","Mumbai"],["West Bengal","Kolkata"],["Assam","Hojai"],["Telangana","Hyderabad"],["Kerala","Malappuram"]
-];
-const stateSel = document.getElementById("safState");
-[...new Set(SAF.map(s=>s[0]))].forEach(s => { const o=document.createElement("option"); o.value=s; o.textContent=s; stateSel.appendChild(o); });
-function renderSafeers(){
-  const st = stateSel.value, q = document.getElementById("safQ").value.trim().toLowerCase();
-  const list = SAF.map((s,i)=>({state:s[0],dist:s[1],name:"Safeer "+(i+1)})).filter(s => (st==="all"||s.state===st) && (!q||(s.dist+" "+s.name).toLowerCase().includes(q)));
-  document.getElementById("safList").innerHTML = list.length ? list.map(s=>`
-    <div class="saf">
-      <div class="av">${s.dist[0]}</div>
-      <div>
-        <h4>${s.name} <span class="sample">Sample</span></h4>
-        <p>${s.dist}, ${s.state}</p>
-        <span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5 9-10"/></svg>${T("verified")} · ID DU-${String(1000+SAF.findIndex(x=>x[1]===s.dist)*7).padStart(4,"0")}</span>
-        <div class="acts"><a href="#safeers" onclick="return false">☎ +91 ••••• •••••</a></div>
-      </div>
-    </div>`).join("") : `<div class="empty" style="color:var(--muted);border-color:var(--line)">—</div>`;
-}
-stateSel.addEventListener("change", renderSafeers);
-document.getElementById("safQ").addEventListener("input", renderSafeers);
-
-/* ================= Publications ================= */
-const PUBS = [
-  {t:"Tarikh Darul Uloom Deoband", s:"Urdu · History", p:"₹ —", col:"#7d2e25", ar:"تاریخ دارالعلوم"},
-  {t:"Monthly Darul Uloom — bound volume", s:"Urdu · Magazine", p:"₹ —", col:"#0c3a2c", ar:"ماہنامہ"},
-  {t:"Al-Da'i — annual collection", s:"Arabic · Magazine", p:"₹ —", col:"#1d3557", ar:"الداعي"},
-  {t:"Admission guide & syllabus", s:"Urdu · Academic", p:"₹ —", col:"#9a3b30", ar:"نصاب"}
-];
-function renderPubs(){
-  document.getElementById("pubs").innerHTML = PUBS.map(p=>`
-    <div class="pub reveal in">
-      <div class="spine book" style="display:block"><div class="spine" style="background:${p.col};aspect-ratio:4/5;justify-content:center;align-items:center"><span class="bt ar" style="font-family:'Noto Nastaliq Urdu',Amiri;font-size:22px;line-height:2">${p.ar}</span></div></div>
-      <h4>${p.t} <span class="sample">Sample</span></h4>
-      <small>${p.s}</small>
-      <div class="row"><span class="price">${p.p}</span><button onclick="toast(T('toast_enquire'))">${T("enquire")}</button></div>
-    </div>`).join("");
-}
-
-/* ================= Audio ================= */
-const AUDIO = [
-  {t:"Dars-e-Bukhari — session recording", s:"Audio lecture · Urdu", d:"48:12"},
-  {t:"Annual Jalsa — opening address", s:"Event · Urdu", d:"32:40"},
-  {t:"Muhadarah fi al-Adab al-Arabi", s:"Lecture · Arabic", d:"26:05"},
-  {t:"Friday khutbah", s:"Masjid Rashid · Arabic/Urdu", d:"19:30"}
-];
-function renderAudio(){
-  document.getElementById("audio").innerHTML = AUDIO.map((a,i)=>`
-    <div class="track" id="tr${i}">
-      <button class="play" aria-pressed="false" aria-label="Play ${a.t}" data-t="${i}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
-      <div><b>${a.t} <span class="sample">Sample</span></b><small>${a.s}</small><span class="bars"><i></i><i></i><i></i></span></div>
-      <span class="dur">${a.d}</span>
-    </div>`).join("");
-  document.querySelectorAll(".play").forEach(b => b.addEventListener("click", () => {
-    const on = b.getAttribute("aria-pressed")!=="true";
-    document.querySelectorAll(".play").forEach(x=>{x.setAttribute("aria-pressed","false");x.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';x.closest(".track").classList.remove("on")});
-    if(on){b.setAttribute("aria-pressed","true");b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';b.closest(".track").classList.add("on")}
-  }));
-}
-
-/* ================= Forms & small interactions ================= */
-let toastT;
-function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3800); }
-document.getElementById("siteSearch").addEventListener("submit", e => { e.preventDefault(); toast(T("toast_search")); });
-document.getElementById("fatwaForm").addEventListener("submit", e => {
-  e.preventDefault(); const ref = "DI-" + new Date().getFullYear() + "-" + Math.floor(10000+Math.random()*89999);
-  toast(T("toast_fatwa") + ref); e.target.reset();
-});
-document.getElementById("resultForm").addEventListener("submit", e => {
-  e.preventDefault(); const roll = e.target.querySelector("input").value.trim();
-  const box = document.getElementById("resultBox");
-  const subj = [["Tafsir",88],["Hadith",91],["Fiqh",84],["Arabic literature",79]];
-  box.innerHTML = `<b>${T("res_title")}${roll.replace(/[<>&"]/g,"")}</b> <span class="sample">Demo</span><table>${subj.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join("")}<tr><td>${T("res_total")}</td><td style="color:var(--seal)">${T("res_pass")}</td></tr></table>`;
-  box.classList.remove("show"); void box.offsetWidth; box.classList.add("show");
-});
-document.querySelectorAll("#amounts button").forEach(b=>b.addEventListener("click",()=>document.querySelectorAll("#amounts button").forEach(x=>x.setAttribute("aria-pressed",x===b))));
-
-// header shadow + mobile menu
-const hdr = document.querySelector("header.site");
-addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 10), {passive:true});
-const nav = document.getElementById("nav"), mb = document.getElementById("menuBtn");
-mb.addEventListener("click", () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
-nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); }));
-
-// lightbox
-const lb = document.getElementById("lightbox");
-document.querySelectorAll("#gallery figure").forEach(f => {
-  const open = () => { lb.querySelector("img").src = f.querySelector("img").src; document.getElementById("lbcap").textContent = f.querySelector("figcaption").textContent; lb.classList.add("open"); };
-  f.addEventListener("click", open); f.addEventListener("keydown", e => { if (e.key==="Enter") open(); });
-});
-lb.addEventListener("click", e => { if (e.target !== lb.querySelector("img")) lb.classList.remove("open"); });
-
-// concept drawer
-const MAP = [
-  ["home","Homepage","پہلا صفحہ"],["ur","About — Urdu","اردو تعارف"],["arb","About — Arabic","عربی تعارف"],["hi","About — Hindi","ہندی تعارف"],["en","About — English","انگریزی تعارف"],
-  ["news","News & announcements","خبریں"],["urdumagazine","Magazines › Monthly Darul Uloom","ماہنامہ دارالعلوم"],["arabicmagazine","Magazines › Al-Da'i","مجلہ الداعی"],["arabicmagazine2","Magazines › Al-Nahdah al-Adabiyyah","مجلہ النہضۃ الادبیہ"],
-  ["books","Digital library","کتب و رسائل"],["urduarticles","Articles (Urdu)","اردو مضامین"],["arabicarticles","Articles (Arabic)","عربی مضامین"],["photogallery","Media › Photos, audio & video","فوٹو گیلری و آڈیو"],
-  ["donations/Index.html","Support › Online donation","آن لائن ڈونیشن"],["bank-budget","Support › Bank accounts & budget","بینک اکاؤنٹس"],["safeers","Safeers directory","سفرائے دارالعلوم"],
-  ["admission","Academics › Admission & results","داخلہ و نتائج امتحانات"],["publications","Publications + order enquiry","مطبوعات"],["rabta/","Rabita-e-Madaris-e-Islamia","رابطہ مدارس اسلامیہ"]
-];
-document.querySelector("#mapTable tbody").innerHTML = MAP.map(m=>`<tr><td><a href="https://darululoom-deoband.com/${m[0]}">/${m[0]}</a></td><td>${m[1]}<span class="ur">${m[2]}</span></td></tr>`).join("");
-const drawer = document.getElementById("drawer");
-document.getElementById("conceptBtn").addEventListener("click", () => { drawer.classList.add("open"); drawer.querySelector(".close").focus(); });
-drawer.querySelectorAll("[data-close]").forEach(x => x.addEventListener("click", () => drawer.classList.remove("open")));
-addEventListener("keydown", e => { if (e.key==="Escape"){ drawer.classList.remove("open"); lb.classList.remove("open"); } });
-
-// reveal on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-document.getElementById("yr").textContent = new Date().getFullYear();
-let saved = "en"; try { saved = localStorage.getItem("du-lang") || "en"; } catch(e){}
-applyLang(saved);
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
