@@ -244,7 +244,7 @@ const PUBS = [
 function renderPubs(){
   document.getElementById("pubs").innerHTML = PUBS.map(p=>`
     <div class="pub reveal in">
-      <div class="spine book" style="display:block"><div class="spine" style="background:${p.col};aspect-ratio:4/5;justify-content:center;align-items:center"><span class="bt ar" style="font-family:'Noto Nastaliq Urdu',Amiri;font-size:22px;line-height:2">${p.ar}</span></div></div>
+      <div class="spine book" style="display:block"><div class="spine" style="background:${p.col};aspect-ratio:4/5;justify-content:center;align-items:center"><span class="bt ar" style="font-family:'Noto Nastaliq Urdu',Scheherazade New;font-size:22px;line-height:2">${p.ar}</span></div></div>
       <h4>${p.t} <span class="sample">Sample</span></h4>
       <small>${p.s}</small>
       <div class="row"><span class="price">${p.p}</span><button onclick="toast(T('toast_enquire'))">${T("enquire")}</button></div>
